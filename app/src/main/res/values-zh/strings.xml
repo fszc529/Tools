@@ -1,0 +1,183 @@
+<resources>
+    <!-- 首页 -->
+    <string name="VersionInfo">版本：1.1.3（Release）</string>
+    <string name="VersionNumber">1.1.3（Release）</string>
+    <string name="app_name">工具包</string>
+    <string name="Home_Screen_title">一些工具</string>
+    <string name="health_record">健康记录</string>
+    <string name="NoteApp">记事本</string>
+    <string name="exit_app">退出应用</string>
+    <string name="powered_sting">由Jetpack Compose提供支持</string>
+    <string name="home">首页</string>
+    <string name="favorites">最爱</string>
+    <string name="profile">我</string>
+    <string name="todo">待办</string>
+    <string name="update_log_title">更新日志</string>
+
+    <!-- 密码输入页 -->
+    <string name="password_screen_title">请输入PIN码</string>
+
+    <!-- 测试页 -->
+    <string name="test_screen_title">测试</string>
+
+    <!-- 吃药提醒应用 -->
+    <string name="clear_question">你确定要清空记录吗？</string>
+    <string name="noRecord">无记录</string>
+    <string name="ClearTheRecord">清空记录</string>
+    <string name="confirm">确定</string>
+    <string name="cancel">取消</string>
+    <string name="exit_question">确定要退出应用吗？</string>
+    <string name="exit">退出</string>
+    <string name="edit">编辑</string>
+    <string name="EatMedicine">服药</string>
+    <string name="nextEatMedicine">下次服药</string>
+    <string name="OnceSomethingDay">"每%s天%s%s"</string>
+    <string name="OnceADay">每天%s%s</string>
+    <string name="Dosage">服用剂量</string>
+    <string name="NotNeedToEatMedicine">无需服药</string>
+    <string name="needToEatMedicine">需服药</string>
+    <string name="intervalDays_error">"间隔天数显示错误"</string>
+    <string name="save_medicine">保存药品</string>
+    <string name="add_medicine">添加药品</string>
+    <string name="medicine_intervalDays_tips">"间隔天数必须大于0"</string>
+    <string name="medicine_intervalDays">"服药间隔(天)"</string>
+    <string name="medicine_type">药品类型</string>
+    <string name="medicine_name">药品名称</string>
+    <string name="add_new_medicine">添加新药品</string>
+    <string name="MedicineRemind">吃药提醒</string>
+    <string name="add_screen_title">添加药品</string>
+    <string name="edit_screen_title">编辑药品</string>
+    <string name="record_screen_title">服药记录</string>
+    <string name="SettingsScreen_TopBar_String">设置</string>
+    <string name="select_intervalDays_item1">1</string>
+    <string name="select_intervalDays_item2">2</string>
+    <string name="select_intervalDays_item3">3</string>
+    <string name="select_intervalDays_item4">4</string>
+    <string name="select_dosage_item1">一</string>
+    <string name="select_dosage_item2">半</string>
+    <string name="select_dosage_item3">四分之一</string>
+    <string name="unit">单位</string>
+    <string name="select_unit_item1">瓶</string>
+    <string name="select_unit_item2">片</string>
+    <string name="select_unit_item3">袋</string>
+
+    <!-- 数字转换中文应用 -->
+    <string name="copyTextTo">已复制文本到剪贴板</string>
+    <string name="copyText">复制文本</string>
+    <string name="NumberToChinese">数字转换中文</string>
+    <string name="label">请输入阿拉伯数字：</string>
+    <string name="result">%s</string>
+    <string name="button">关于开发者</string>
+    <string name="developerinfo">张超</string>
+    <string name="re">重置</string>
+
+    <!-- 血压记录应用 -->
+    <string name="UricAcid">尿酸记录</string>
+    <string name="BloodPressure">血压记录</string>
+    <string name="blood_pressure_app_operation">操作</string>
+    <string name="blood_pressure_app_systolic">收缩压</string>
+    <string name="blood_pressure_app_diastolic">舒张压</string>
+    <string name="blood_pressure_app_date">日期</string>
+    <string name="blood_pressure_app_add_new_record">新增记录</string>
+    <string name="add_blood_pressure_record">添加记录</string>
+    <string name="blood_pressure_systolic">收缩压（高压）</string>
+    <string name="uric_acid_value">尿酸值</string>
+    <string name="uric_acid">尿酸</string>
+    <string name="blood_pressure">血压</string>
+    <string name="blood_pressure_diastolic">舒张压（低压）</string>
+    <string name="add_new_blood_pressure_record">添加新血压记录</string>
+    <string name="add_new_uric_acid_record">添加新尿酸记录</string>
+    <string name="add_blood_pressure_screen_title">输入血压值</string>
+
+    <!-- 笔记应用 -->
+    <string name="noResult">未找到结果</string>
+    <string name="search">搜索</string>
+    <string name="NoteHome_Screen_title">笔记(%s)</string>
+    <string name="attention">注意</string>
+    <string name="back_button">返回</string>
+    <string name="delete">删除</string>
+    <string name="delete_question">你确定要删除吗？</string>
+    <string name="no_note_description">哎呀！\n应用中没有笔记。\n点击 + 添加。</string>
+    <string name="edit_note_title">编辑笔记</string>
+    <string name="note">笔记</string>
+    <string name="note_detail_title">笔记详情</string>
+    <string name="note_entry_title">添加笔记</string>
+    <string name="note_name_req">笔记标题*</string>
+    <string name="note_content_req">笔记内容*</string>
+    <string name="no">否</string>
+    <string name="content">内容</string>
+    <string name="save_action">保存</string>
+    <string name="yes">是</string>
+    <string name="required_fields">*为必填项</string>
+    <string name="SettingsScreen_options_item1">深色模式</string>
+    <string name="SettingsScreen_options_item2">深色模式跟随系统设置</string>
+    <string name="NoteScreen_type_item1">设置</string>
+    <string name="NoteScreen_type_item2">关于</string>
+    <string name="NoteScreen_type_item3">退出</string>
+    <string name="AboutScreen_TopBar_String">关于</string>
+    <string name="develop_state">正式发布</string>
+    <string name="develop_tech">本项目借助 deepseekAI，采用 Kotlin 与 Jetpack Compose 技术栈构建现代化原生 Android 界面。</string>
+    <string name="AboutScreen_developer_info">开发者信息</string>
+    <string name="PersonInfo_TopBar_String">开发者信息</string>
+    <string name="develop_name">张 超</string>
+    <string name="Android_Developer_Extraordinaire">来自非IT行业的Android开发者</string>
+    <string name="SearchScreen_title">搜索</string>
+    <string name="New_SettingsScreen_Theme">主题</string>
+    <string name="New_SettingsScreen_darkmode">深色模式</string>
+    <string name="New_SettingsScreen_darkmodebysystem">深色模式跟随系统设置</string>
+    <string name="New_SettingsScreen_data">数据</string>
+    <string name="BackupScreen_backup_data">数据的备份与还原</string>
+    <string name="BackupScreen_backup_data_description">将应用程序的数据备份到本地，或者将本地备份数据还原到应用程序中</string>
+    <string name="New_SettingsScreen_about">关于应用</string>
+    <string name="New_SettingsScreen_version">版本</string>
+    <string name="New_SettingsScreen_update_log">更新日志</string>
+    <string name="StayTuned">敬请期待</string>
+    <string name="StayTunedTips">该功能即将上线，敬请期待！</string>
+
+    <!--待办事项-->
+    <string name="TodoScreen_AlertDialog_title">添加待办事项</string>
+    <string name="TodoScreen_AlertDialog_placeholder">请输入待办事项</string>
+    <string name="TodoScreen_AlertDialog_confirm">确定</string>
+    <string name="TodoScreen_AlertDialog_dismiss">取消</string>
+    <string name="TodoScreen_AlertDialog_delete">要删除此待办事项吗？</string>
+    <string name="TodoScreen_AlertDialog_delete_all_complete">要删除所有【已办】的待办事项吗？</string>
+
+    <!--指纹界面-->
+    <string name="AuthenticationSucceeded">认证成功</string>
+    <string name="AuthenticationError">错误</string>
+    <string name="AuthenticationFailed">认证失败</string>
+    <string name="Biometric_title">验证身份</string>
+    <string name="Biometric_Subtitle">使用指纹解锁</string>
+    <string name="Biometric_NegativeButtonText">取消</string>
+    <string name="BIOMETRIC_ERROR_NONE_ENROLLED">错误: 此设备未开启生物识别验证</string>
+    <string name="BIOMETRIC_ERROR_HW_UNAVAILABLE">错误: 生物识别硬件不可用</string>
+    <string name="BIOMETRIC_ERROR_NO_HARDWARE">错误: 没有生物识别硬件</string>
+    <string name="Biometric_Welcome">欢迎使用</string>
+    <string name="FingerprintUnlocked">指纹解锁</string>
+    <string name="UsePasswordUnlocked">使用密码解锁</string>
+
+    <!--数据备份还原界面-->
+    <string name="BackupScreen_title">数据备份与恢复</string>
+    <string name="BackupScreen_export_data">数据导出</string>
+    <string name="BackupScreen_export_data_description">将应用数据导出为本地备份文件</string>
+    <string name="BackupScreen_select_backup_position">选择备份位置…</string>
+    <string name="BackupScreen_recovery_data">数据恢复</string>
+    <string name="BackupScreen_recovery_data_description">从备份文件恢复应用数据（恢复数据时会清除当前应用数据）</string>
+    <string name="BackupScreen_by_file_selector_import">通过文件选择器导入…</string>
+    <string name="BackupScreen_processing">处理中…</string>
+    <string name="BackupScreen_export_successful">导出成功</string>
+    <string name="BackupScreen_import_successful">导入成功</string>
+    <string name="BackupScreen_backup_info">备份信息</string>
+    <string name="BackupScreen_backup_datetime">备份时间:</string>
+    <string name="BackupScreen_file_size">文件大小:</string>
+    <string name="BackupScreen_record_quantity">记录数量:</string>
+    <string name="BackupScreen_piece">条</string>
+    <string name="BackupScreen_import_details">导入详情</string>
+    <string name="BackupScreen_import_user">导入用户:</string>
+    <string name="BackupScreen_import_note">导入笔记:</string>
+    <string name="BackupScreen_total">总计:</string>
+    <string name="BackupScreen_picec_record">条记录</string>
+    <string name="BackupScreen_operation_fail">操作失败</string>
+    <!--删除数据备份界面-->
+    <string name="DeleteDataBackup_title">删除数据备份</string>
+</resources>

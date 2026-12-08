@@ -1,4 +1,7 @@
 📱 My Compose Practice App / 我的 Compose 练习项目
+https://img.shields.io/badge/Kotlin-1.9+-blue.svg
+https://img.shields.io/badge/Jetpack%20Compose-1.5+-green.svg
+https://img.shields.io/badge/License-MIT-yellow.svg
 
 ⚠️ 重要提示 / Important Notice
 本项目仅为个人学习 Jetpack Compose 的练手项目，未经过充分测试，可能存在 Bug、数据丢失或崩溃等问题。请勿用于日常实际使用，由此产生的任何后果由使用者自行承担。
@@ -9,19 +12,12 @@ This project is only a practice/demo project for learning Jetpack Compose. It ha
 This is a practice project written by me, a programming beginner, while learning Android Jetpack Compose. The main purpose is to get familiar with Compose's declarative UI, state management, navigation, and other basic concepts. The code structure and implementation are "learning-oriented" and do not represent best practices.
 
 ✨功能 / Features
-- 使用 Jetpack Compose 构建 UI
-- 简单的页面导航
-- 基础的状态管理示例
-- Biometric生物识别
-- Room数据库
-- Jetpack Glance微件
-
-- UI built with Jetpack Compose
-- Simple screen navigation
-- Basic state management examples
-- Biometric authentication
-- Room database
-- Jetpack Glance widget
+- 使用 Jetpack Compose 构建 UI - UI built with Jetpack Compose
+- 简单的页面导航 - Simple screen navigation
+- 基础的状态管理示例 - Basic state management examples
+- Biometric生物识别 - Biometric authentication
+- Room数据库 - Room database
+- Jetpack Glance微件 - Jetpack Glance widget
 
 🛠️ 技术栈 / Tech Stack
 - 语言 / Language: Kotlin

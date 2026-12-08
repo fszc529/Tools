@@ -29,5 +29,5 @@ This is a practice project written by me, a programming beginner, while learning
 
 🙏 致谢 / Acknowledgements
 
-中文： 感谢 Android 官方文档和社区教程的帮助。
-English: Thanks to the official Android documentation and community tutorials.
+感谢 Android 官方文档和社区教程的帮助。
+Thanks to the official Android documentation and community tutorials.

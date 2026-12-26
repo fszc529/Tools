@@ -2,30 +2,24 @@ package cn.zhangchao.tools.ui.Glance
 
 import android.content.Context
 import android.util.Log
-import androidx.compose.material3.Card
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.glance.Button
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.appwidget.GlanceAppWidget
-import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
-import androidx.glance.appwidget.state.getAppWidgetState
 import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.glance.background
-import androidx.glance.currentState
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
-import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
@@ -39,10 +33,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.serialization.json.Json
 import java.time.LocalDate
 import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
-import java.util.prefs.Preferences
 import kotlin.time.ExperimentalTime
-import kotlin.time.Instant
 
 class MedicineWidget: GlanceAppWidget() {
 
@@ -71,22 +64,9 @@ class MedicineWidget: GlanceAppWidget() {
     private fun MyContent(medicines: List<Medicine>) {
 
         val medicine = medicines.firstOrNull()
-        /*
-        Column (
-            modifier = GlanceModifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            //显示药品名称
-            Text(medicine?.name ?: "无")
-            //显示是否需要服药
-            Text(text = if (shouldTakeMedicineToday(startDate = medicine?.startDate ?: 0L, intervalDays = medicine?.intervalDays ?: "1") && !isToday(medicine?.eatenMedicineDate ?: 0L) ) "需服药"
-                else "无需服药"
-            )
-        }
 
-         */
-        val needTake = shouldTakeMedicineToday(startDate = medicine?.startDate ?: 0L, intervalDays = medicine?.intervalDays ?: "1") && !isToday(medicine?.eatenMedicineDate ?: 0L)
+        val isToday = isToday(medicine?.eatenMedicineDate ?: 0L)
+        val needTake = shouldTakeMedicineToday(startDate = medicine?.startDate ?: 0L, intervalDays = medicine?.intervalDays ?: "1") && !isToday
         // 主题色
         val accentColor = if (needTake) Color(0xFF2E7D32) else Color(0xFF9E9E9E)   // 绿 / 灰
         val accentBg = if (needTake) Color(0xFFE8F5E9) else Color(0xFFF5F5F5)      // 浅绿 / 浅灰
@@ -138,22 +118,38 @@ class MedicineWidget: GlanceAppWidget() {
                     )
                 )
             }
-
             // 可选：副标题显示下次服药提示
             if (needTake) {
                 Spacer(modifier = GlanceModifier.height(8.dp))
                 Text(
-                    text = "记得按时服药哦",
+                    text = "今天记得服药",
                     style = TextStyle(
                         fontSize = 11.sp,
                     )
                 )
+            }else {
+                if (isToday) {
+                    Spacer(modifier = GlanceModifier.height(8.dp))
+                    Text(
+                        text = "今天已经服药",
+                        style = TextStyle(
+                            fontSize = 11.sp,
+                        )
+                    )
+                }else{
+                    Spacer(modifier = GlanceModifier.height(8.dp))
+                    Text(
+                        text = nextDoseDates(startDate = medicine?.startDate ?: 0L, intervalDays = medicine?.intervalDays ?: ""),
+                        style = TextStyle(
+                            fontSize = 11.sp,
+                        )
+                    )
+                }
             }
         }
     }
 }
 
-@OptIn(ExperimentalTime::class)
 private fun shouldTakeMedicineToday(
     startDate: Long,
     intervalDays: String,
@@ -183,4 +179,20 @@ private fun isToday(
         ZoneId.systemDefault()
     )
     return date == today
+}
+
+private fun nextDoseDates (
+    startDate: Long,
+    intervalDays: String,
+    today: LocalDate = LocalDate.now(ZoneId.systemDefault())
+):String{
+    val startLocalDate = LocalDate.ofInstant(
+        java.time.Instant.ofEpochMilli(startDate),
+        ZoneId.systemDefault()
+    )
+    val daysSinceStart = ChronoUnit.DAYS.between(startLocalDate, today)
+    val remainDays = daysSinceStart % intervalDays.toInt()
+    val nextDoseDate = today.plusDays(remainDays)
+    val formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日")
+    return "下次服药日期：${nextDoseDate.format(formatter)}"
 }

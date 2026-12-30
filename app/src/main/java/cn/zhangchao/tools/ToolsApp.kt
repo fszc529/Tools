@@ -2,7 +2,6 @@ package cn.zhangchao.tools
 
 import android.os.Build
 import androidx.annotation.RequiresApi
-import androidx.annotation.RequiresPermission
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
@@ -16,7 +15,6 @@ import cn.zhangchao.tools.ui.settings.SettingsViewModel
 import cn.zhangchao.tools.ui.theme.ToolsTheme
 
 @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-@RequiresPermission(value = "android.permission.POST_NOTIFICATIONS")
 @Composable
 fun ToolsApp(
     navController: NavHostController = rememberNavController(),
@@ -32,7 +30,7 @@ fun ToolsApp(
             isDarkMode = uiState.isDarkMode,
             isSystemDarkMode = uiState.isDarkModeBySystem,
             onDarkModeChange = {viewModel.updateIsDarkMode(it)},
-            onSystemDarkModeChange = {viewModel.updateSystemIsDarkMode(it)}
+            onSystemDarkModeChange = {viewModel.updateSystemIsDarkMode(it)},
         )
     }
 }

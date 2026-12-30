@@ -8,6 +8,11 @@ data class UpdateLog(
 
 val UpdateLogList: List<UpdateLog> = listOf(
     UpdateLog(
+        title = "工具箱1.1.5更新内容",
+        content = "修复一些已知的问题",
+        updateDate = "2026-12-30"
+    ),
+    UpdateLog(
         title = "工具箱1.1.4更新内容",
         content = "优化微件显示内容",
         updateDate = "2026-12-26"

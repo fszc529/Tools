@@ -1,7 +1,7 @@
 <resources>
     <!-- 首页 -->
-    <string name="VersionInfo">Version: 1.1.4（Release）</string>
-    <string name="VersionNumber">1.1.4（Release）</string>
+    <string name="VersionInfo">Version: 1.1.5（Release）</string>
+    <string name="VersionNumber">1.1.5（Release）</string>
     <string name="app_name">Toolbox</string>
     <string name="Home_Screen_title">Some Tools</string>
     <string name="health_record">Health Records</string>

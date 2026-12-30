@@ -8,6 +8,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import androidx.navigation.navDeepLink
 import cn.zhangchao.tools.ui.AddMedicineScreen.AddMedicineScreen
 import cn.zhangchao.tools.ui.AddMedicineScreen.AddMedicineScreenDestination
 import cn.zhangchao.tools.ui.BiometricScreen
@@ -32,8 +33,6 @@ import cn.zhangchao.tools.ui.HomeScreen.HealthRecordDestination
 import cn.zhangchao.tools.ui.HomeScreen.HealthRecordScreen
 import cn.zhangchao.tools.ui.HomeScreen.HomeDestination
 import cn.zhangchao.tools.ui.HomeScreen.HomeScreen
-import cn.zhangchao.tools.ui.HomeScreen.TestScreen
-import cn.zhangchao.tools.ui.HomeScreen.TestScreenDestination
 import cn.zhangchao.tools.ui.LogScreen.UpdateLogScreen
 import cn.zhangchao.tools.ui.LogScreen.UpdateLogScreenDestination
 import cn.zhangchao.tools.ui.NumberToChinese.NumberToChineseDestination
@@ -78,7 +77,9 @@ fun AppNavGraph(
                 //navigateToTestScreen = { navController.navigate(TestScreenDestination.route) }
             )
         }
-        composable(route = MedicineRemindDestination.route) {
+        composable(
+            route = MedicineRemindDestination.route
+        ) {
             MedicationReminderScreen(
                 navigateToAddMedicine = { navController.navigate(AddMedicineScreenDestination.route) },
                 navigateToEdit = {navController.navigate("${EditMedicineScreenDestination.route}/$it")},

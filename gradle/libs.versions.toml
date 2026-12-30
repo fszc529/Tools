@@ -1,5 +1,6 @@
 [versions]
 agp = "8.13.0"
+androidxBiometric = "1.1.0"
 kotlin = "2.1.10"
 coreKtx = "1.10.1"
 junit = "4.13.2"
@@ -20,6 +21,7 @@ work_version = "2.11.0"
 serialization = "1.9.0"
 
 [libraries]
+androidx-biometric-biometric = { module = "androidx.biometric:biometric", version.ref = "androidxBiometric" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }

@@ -9,7 +9,11 @@ import androidx.compose.ui.unit.sp
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
+import androidx.glance.GlanceTheme
+import androidx.glance.action.actionStartActivity
+import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.appwidget.state.updateAppWidgetState
@@ -27,6 +31,7 @@ import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
+import cn.zhangchao.tools.MainActivity
 import cn.zhangchao.tools.ToolsApplication
 import cn.zhangchao.tools.data.entities.Medicine
 import kotlinx.coroutines.flow.first
@@ -35,7 +40,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
-import kotlin.time.ExperimentalTime
+import java.util.Locale
 
 class MedicineWidget: GlanceAppWidget() {
 
@@ -59,92 +64,120 @@ class MedicineWidget: GlanceAppWidget() {
             MyContent(data)
         }
     }
+    // 无效代码
+    override suspend fun providePreview(context: Context, widgetCategory: Int) {
+        super.providePreview(context, widgetCategory)
+        provideContent {
+            MainScreen(
+                listOf(
+                    Medicine(
+                        id = 1,
+                        name = "非布司他",
+                        type = "",
+                        startDate = 0L,
+                        intervalDays = "",
+                        dosage = "",
+                        unit = "",
+                        eatenMedicineDate = 0L
+                    )
+                )
+            )
+        }
+    }
 
     @Composable
     private fun MyContent(medicines: List<Medicine>) {
+        MainScreen(medicines = medicines)
+    }
+}
 
-        val medicine = medicines.firstOrNull()
 
-        val isToday = isToday(medicine?.eatenMedicineDate ?: 0L)
-        val needTake = shouldTakeMedicineToday(startDate = medicine?.startDate ?: 0L, intervalDays = medicine?.intervalDays ?: "1") && !isToday
-        // 主题色
-        val accentColor = if (needTake) Color(0xFF2E7D32) else Color(0xFF9E9E9E)   // 绿 / 灰
-        val accentBg = if (needTake) Color(0xFFE8F5E9) else Color(0xFFF5F5F5)      // 浅绿 / 浅灰
-        val cardBg = Color(0xFFFFFFFF)
 
-        Column(
+@Composable
+fun MainScreen(medicines: List<Medicine>) {
+
+    val medicine = medicines.firstOrNull()
+
+    val isToday = isToday(medicine?.eatenMedicineDate ?: 0L)
+    val needTake = shouldTakeMedicineToday(startDate = medicine?.startDate ?: 0L, intervalDays = medicine?.intervalDays ?: "1") && !isToday
+    // 主题色
+    val accentColor = if (needTake) Color(0xFF2E7D32) else Color(0xFF9E9E9E)   // 绿 / 灰
+    val accentBg = if (needTake) Color(0xFFE8F5E9) else Color(0xFFF5F5F5)      // 浅绿 / 浅灰
+    val cardBg = Color(0xFFFFFFFF)
+
+    Column(
+        modifier = GlanceModifier
+            .fillMaxSize()
+            .background(cardBg)
+            .cornerRadius(20.dp)
+            .padding(16.dp)
+            .clickable(actionStartActivity<MainActivity>()),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalAlignment = Alignment.Horizontal.CenterHorizontally
+    ) {
+        // 顶部：药品名（主标题）
+        Text(
+            text = medicine?.name ?: "暂无药品",
+            style = TextStyle(
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold
+            ),
+            maxLines = 1
+        )
+
+        Spacer(modifier = GlanceModifier.height(12.dp))
+
+        // 状态胶囊：图标 + 文字
+        Row(
             modifier = GlanceModifier
-                .fillMaxSize()
-                .background(cardBg)
-                .cornerRadius(20.dp)
-                .padding(16.dp),
+                .background(accentBg)
+                .cornerRadius(50.dp)
+                .padding(horizontal = 14.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalAlignment = Alignment.Horizontal.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // 顶部：药品名（主标题）
-            Text(
-                text = medicine?.name ?: "暂无药品",
-                style = TextStyle(
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold
-                ),
-                maxLines = 1
-            )
-
-            Spacer(modifier = GlanceModifier.height(12.dp))
-
-            // 状态胶囊：图标 + 文字
-            Row(
+            // 小圆点指示器
+            Box(
                 modifier = GlanceModifier
-                    .background(accentBg)
+                    .size(8.dp)
+                    .background(accentColor)
                     .cornerRadius(50.dp)
-                    .padding(horizontal = 14.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                // 小圆点指示器
-                Box(
-                    modifier = GlanceModifier
-                        .size(8.dp)
-                        .background(accentColor)
-                        .cornerRadius(50.dp)
-                ) {}
-                Spacer(modifier = GlanceModifier.width(8.dp))
-                Text(
-                    text = if (needTake) "需服药" else "无需服药",
-                    style = TextStyle(
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium
-                    )
+            ) {}
+            Spacer(modifier = GlanceModifier.width(8.dp))
+            Text(
+                text = if (needTake) "需服药" else "无需服药",
+                style = TextStyle(
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Medium
                 )
-            }
-            // 可选：副标题显示下次服药提示
-            if (needTake) {
+            )
+        }
+        // 可选：副标题显示下次服药提示
+        if (needTake) {
+            Spacer(modifier = GlanceModifier.height(8.dp))
+            Text(
+                text = "今天记得服药",
+                style = TextStyle(
+                    fontSize = 11.sp,
+                )
+            )
+        }else {
+            if (isToday) {
                 Spacer(modifier = GlanceModifier.height(8.dp))
                 Text(
-                    text = "今天记得服药",
+                    text = "今天已经服药",
                     style = TextStyle(
                         fontSize = 11.sp,
                     )
                 )
-            }else {
-                if (isToday) {
-                    Spacer(modifier = GlanceModifier.height(8.dp))
-                    Text(
-                        text = "今天已经服药",
-                        style = TextStyle(
-                            fontSize = 11.sp,
-                        )
+            }else{
+                Spacer(modifier = GlanceModifier.height(8.dp))
+                Text(
+                    text = nextDoseDates(startDate = medicine?.startDate ?: 0L, intervalDays = medicine?.intervalDays ?: ""),
+                    style = TextStyle(
+                        fontSize = 11.sp,
                     )
-                }else{
-                    Spacer(modifier = GlanceModifier.height(8.dp))
-                    Text(
-                        text = nextDoseDates(startDate = medicine?.startDate ?: 0L, intervalDays = medicine?.intervalDays ?: ""),
-                        style = TextStyle(
-                            fontSize = 11.sp,
-                        )
-                    )
-                }
+                )
             }
         }
     }
@@ -186,13 +219,14 @@ private fun nextDoseDates (
     intervalDays: String,
     today: LocalDate = LocalDate.now(ZoneId.systemDefault())
 ):String{
+
     val startLocalDate = LocalDate.ofInstant(
         java.time.Instant.ofEpochMilli(startDate),
         ZoneId.systemDefault()
     )
     val daysSinceStart = ChronoUnit.DAYS.between(startLocalDate, today)
     val remainDays = daysSinceStart % intervalDays.toInt()
-    val nextDoseDate = today.plusDays(remainDays)
-    val formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日")
+    val nextDoseDate = today.plusDays(intervalDays.toInt() - remainDays)
+    val formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日 EEEE", Locale.CHINA)
     return "下次服药日期：${nextDoseDate.format(formatter)}"
 }
